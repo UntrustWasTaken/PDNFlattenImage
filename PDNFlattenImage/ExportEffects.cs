@@ -25,11 +25,6 @@ public sealed class QuickExportPngEffect : FlattenExportEffect
     public QuickExportPngEffect() : base(PngExportMode.QuickExport) { }
 }
 
-//public sealed class ExportJpegEffect : FlattenExportEffect
-//{
-//    public ExportJpegEffect() : base(ExportFormat.Jpeg, false) { }
-//}
-
 public abstract class FlattenExportEffect : BitmapEffect
 {
     private readonly PngExportMode mode;

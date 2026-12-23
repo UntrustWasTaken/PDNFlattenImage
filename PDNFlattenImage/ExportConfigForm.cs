@@ -219,63 +219,6 @@ internal sealed class ExportConfigForm : EffectConfigForm2, IEffectConfigForm
         }
     }
 
-    //private DialogResult ShowJpegDialog(IWin32Window? owner)
-    //{
-    //    using var dialog = new SaveFileDialog
-    //    {
-    //        Title = "Export flatten image - JPEG",
-    //        Filter = "JPEG image (*.jpg;*.jpeg)|*.jpg;*.jpeg",
-    //        DefaultExt = "jpg",
-    //        FileName = "Export.jpg",
-    //        AddExtension = true,
-    //        CheckPathExists = true,
-    //        OverwritePrompt = true,
-    //        RestoreDirectory = true,
-    //        AutoUpgradeEnabled = true
-    //    };
-
-    //    bool overwriteApproved = false;
-
-    //    dialog.FileOk += (_, e) =>
-    //    {
-    //        if (!ImageExporter.HasValidExtension(dialog.FileName, format))
-    //        {
-    //            e.Cancel = true;
-    //            MessageBox.Show(owner,
-    //                "Use a file name that ends with .jpg or .jpeg.",
-    //                "Export flatten image",
-    //                MessageBoxButtons.OK,
-    //                MessageBoxIcon.Information);
-    //            return;
-    //        }
-
-    //        overwriteApproved = File.Exists(dialog.FileName);
-    //    };
-
-    //    while (true)
-    //    {
-    //        try
-    //        {
-    //            if (dialog.ShowDialog(owner) != DialogResult.OK)
-    //                return DialogResult.Cancel;
-
-    //            using Bitmap snapshot = DocumentSnapshot.Capture(Environment.Document);
-
-    //            ImageExporter.Save(snapshot, dialog.FileName, format, overwriteApproved);
-
-    //            return DialogResult.Cancel;
-    //        }
-    //        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
-    //            or System.Runtime.InteropServices.ExternalException or ArgumentException
-    //            or OutOfMemoryException or NotSupportedException or Win32Exception)
-    //        {
-    //            MessageBox.Show(owner,
-    //                $"The image could not be exported.\n\n{ex.Message}\n\nSelect another file name or cancel.",
-    //                "Export flatten image", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    //        }
-    //    }
-    //}
-
     [Serializable]
     private sealed class ExportToken : EffectConfigToken
     {

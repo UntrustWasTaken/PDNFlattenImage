@@ -5,10 +5,8 @@ namespace PDNFlattenImage;
 
 internal static class DocumentSnapshot
 {
-    public static unsafe Bitmap Capture(IEffectDocumentInfo document)
+    public static unsafe Bitmap Capture(IEffectDocumentInfo document) //Get current image state
     {
-        // Paint.NET supplies the full canvas with blend modes, opacity, and visibility
-        // applied. Do not use the source layer or selection bounds for this operation.
         using var source = document.GetBitmapBgra32();
         var bitmap = new Bitmap(source.Size.Width, source.Size.Height, PixelFormat.Format32bppArgb);
         try
