@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.1.0</Version>
+    <Description>Export the visible Paint.NET image to PNG or JPEG without changing its layers.</Description>
+    <PaintDotNetDir Condition="'$(PaintDotNetDir)' == ''">$(ProgramFiles)\paint.net</PaintDotNetDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization.Formatters">
+      <HintPath>$(PaintDotNetDir)\System.Runtime.Serialization.Formatters.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PaintDotNet.Base;PaintDotNet.Collections;PaintDotNet.ComponentModel;PaintDotNet.Core;PaintDotNet.Fundamentals;PaintDotNet.Framework;PaintDotNet.Primitives;PaintDotNet.PropertySystem;PaintDotNet.ObjectModel;PaintDotNet.Windows;PaintDotNet.Windows.Core;PaintDotNet.Windows.Framework;PaintDotNet.Effects.Core">
+      <HintPath>$(PaintDotNetDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckPaintDotNet" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(PaintDotNetDir)\PaintDotNet.Effects.Core.dll')" Text="Paint.NET was not found. Set PaintDotNetDir to the Paint.NET installation folder." />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="if not exist &quot;C:\Program Files\paint.net\Effects&quot; mkdir &quot;C:\Program Files\paint.net\Effects&quot;&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;C:\Program Files\paint.net\Effects\&quot;" />
+  </Target>
+</Project>
