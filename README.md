@@ -12,4 +12,4 @@ Set file path doesn't persist if you close the program. Remember to change the p
 
 <img width="482" height="76" alt="image" src="https://github.com/user-attachments/assets/303ef214-c251-4e02-b604-50763d42969c" />
 
-<img width="1473" height="1391" alt="explainer" src="https://github.com/user-attachments/assets/cb0ae3c4-da7d-4b85-90e8-83d469272b01" />
+<img width="1473" height="1391" alt="explainer" src="https://github.com/user-attachments/assets/ba20c682-1456-4714-9273-5bd2076b8cdf" />
