@@ -6,3 +6,4 @@ dist/
 dotnet-install.ps1
 *.user
 .vs/
+/Releases
