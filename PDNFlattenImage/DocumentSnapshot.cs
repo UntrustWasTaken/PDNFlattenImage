@@ -7,7 +7,7 @@ internal static class DocumentSnapshot
 {
     public static unsafe Bitmap Capture(IEffectDocumentInfo document) //Get current image state
     {
-        using var source = document.GetBitmapBgra32();
+        using var source = document.GetCompositeBitmapBgra32();
         var bitmap = new Bitmap(source.Size.Width, source.Size.Height, PixelFormat.Format32bppArgb);
         try
         {
